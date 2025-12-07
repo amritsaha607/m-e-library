@@ -22,9 +22,9 @@ A sample successful response looks like below
 
 #### Update Supervisor flow
 
-- Request Supervisor Change API: Associate can request supervisor change in this API. An associate cannot raise another request until one request has reached it's terminal status. Terminal status means it's either DECLINED by any of the approvers, or APPROVED by both the approvers.
+- Request Supervisor Change API: Associate can request supervisor change in this API. An associate cannot raise another request until one request has reached it's terminal status. Terminal status means it's either DECLINED by any of the approvers, or APPROVED by both the approvers. Associate cannot raise another request if the associate has any request which is created or updated today (a FORBIDDEN response should be given).
 
-- Update Supervisor Change Request API: The current supervisor of the associate can approve/decline the request raised by it's associates. This might take upto 1 day to reflect in the get associate API as this API doesn't update the inmemory cache.
+- Update Supervisor Change Request API: The current supervisor of the associate can approve/decline the request raised by it's associates. This might take upto 1 day to reflect in the get associate API as this API doesn't update the inmemory cache. If a request is already approved/declined by a supervisor, then it cannot be modified again by the same supervisor (a Conflict response should be given)
 
 #### Features
 
